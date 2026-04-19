@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketLens</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">MarketLens</p>
+        <h1>Turn charts and news into trade ideas.</h1>
+        <p class="hero-text">Upload a stock chart, paste the latest company news, and get a clear view of possible outcomes, risks, and trade strategies.</p>
+      </div>
+      <div class="hero-card">
+        <div class="card-header">
+          <span>Quick strategy intake</span>
+        </div>
+        <form id="trade-form">
+          <label>
+            Stock symbol
+            <input type="text" id="symbol" placeholder="e.g. AAPL" autocomplete="off" />
+          </label>
+          <label>
+            Upload chart screenshot
+            <input type="file" id="chart-file" accept="image/*" />
+          </label>
+          <label>
+            Paste latest news or earnings highlights
+            <textarea id="news-text" placeholder="Enter the latest company news, analyst commentary, or market catalysts."></textarea>
+          </label>
+          <label>
+            Trading preference
+            <select id="risk-profile">
+              <option value="balanced">Balanced</option>
+              <option value="conservative">Conservative</option>
+              <option value="aggressive">Aggressive</option>
+            </select>
+          </label>
+          <button type="button" id="analyze-btn">Analyze trade setup</button>
+        </form>
+      </div>
+    </header>
+
+    <main>
+      <section class="output-panel" id="output-panel">
+        <div class="preview-grid">
+          <div class="preview-card">
+            <h2>Chart preview</h2>
+            <div class="preview-box" id="preview-box">
+              <span class="preview-label">No image uploaded yet</span>
+            </div>
+          </div>
+          <div class="preview-card">
+            <h2>News sentiment</h2>
+            <div class="sentiment-pill" id="sentiment-pill">Waiting for analysis…</div>
+            <p class="small-text" id="news-score"></p>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <article class="result-card" id="summary-card">
+            <h2>Analysis summary</h2>
+            <p id="summary-text">Upload a chart and paste news to begin.</p>
+          </article>
+          <article class="result-card" id="strategy-card">
+            <h2>Strategy suggestions</h2>
+            <ul id="strategy-list" class="strategy-list">
+              <li>Waiting for input...</li>
+            </ul>
+          </article>
+          <article class="result-card" id="scenario-card">
+            <h2>Possible scenarios</h2>
+            <ul id="scenario-list" class="strategy-list">
+              <li>Upload news to see outcomes.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
